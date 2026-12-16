@@ -22,7 +22,14 @@
     [
       "@semantic-release/npm",
       {
-        "npmPublish": true
+        "npmPublish": false
+      }
+    ],
+    [
+      "@semantic-release/exec",
+      {
+        "verifyConditionsCmd": "./node_modules/.bin/npm stage publish --usage > /dev/null && ./node_modules/.bin/npm whoami",
+        "publishCmd": "./node_modules/.bin/npm stage publish --tag ${nextRelease.channel || 'latest'} 1>&2"
       }
     ],
     [

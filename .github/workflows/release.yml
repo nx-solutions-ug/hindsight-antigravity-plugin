@@ -82,10 +82,18 @@ jobs:
           TAG=$(git tag --sort=-creatordate | sed -n "1p" || echo "")
           echo "latest_tag=$TAG" >> "$GITHUB_OUTPUT"
 
+      # Staged publishing: CI stages, a maintainer approves with 2FA (`npm stage approve`).
+      # The literal `${NPM_TOKEN}` is expanded by npm from the env; the token never hits disk.
+      - name: Configure npm registry auth for staging
+        run: |
+          set -euo pipefail
+          printf '%s\n' '//registry.npmjs.org/:_authToken=${NPM_TOKEN}' > "$RUNNER_TEMP/.npmrc-release"
+
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/.npmrc-release
         run: npx --yes semantic-release
 
       - name: Update release with full changelog
