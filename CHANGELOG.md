@@ -1,3 +1,10 @@
+## [3.0.8](https://github.com/nx-solutions-ug/hindsight-antigravity-plugin/compare/v3.0.7...v3.0.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @vectorize-io/hindsight-coding-agents to ^0.9.0 ([#37](https://github.com/nx-solutions-ug/hindsight-antigravity-plugin/issues/37)) ([9a8a058](https://github.com/nx-solutions-ug/hindsight-antigravity-plugin/commit/9a8a0585769f5dc5ba6058dbb5e7ad158e0e3127))
+
 ## [3.0.7](https://github.com/nx-solutions-ug/hindsight-antigravity-plugin/compare/v3.0.6...v3.0.7) (2026-10-12)
 
 
